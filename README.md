@@ -85,7 +85,9 @@ bash job.sh fix_branch_s0              # GRPO: answer-only, lr 1e-4
 bash final_eval.sh "sft_fix_s0 fix_kl_lr_s0 fix_branch_s0"
 ```
 
-[job.sh](job.sh) lists every setup and resumes interrupted runs. To analyse your own runs without overwriting the archived results, run `export RES=outputs/results; bash analysis/collect.sh` before the commands in the previous section. [demo.py](demo.py) prints a full conversation for one question. Code comments are in Chinese.
+[job.sh](job.sh) lists every setup and resumes interrupted runs. To analyse your own runs without overwriting the archived results, run `export RES=outputs/results; bash analysis/collect.sh` before the commands in the previous section. `$PY demo.py --id test-2112` prints the base model's side of the example above; add `--adapter $SA/runs/fix_kl_lr_s0/adapter` for a trained model. Code comments are in Chinese.
+
+I tidied the code before publishing it, then ran it on the GPU again. Evaluation reproduced all 765 validation conversations of the chosen setup (seed 1) exactly. The first 40 SFT steps and the first GRPO step match the original logs. After that, GPU rounding makes GRPO runs drift apart, even with the same code and seed.
 
 ## Limits
 

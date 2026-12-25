@@ -1,8 +1,8 @@
 """看模型怎么一步步做题：把每一轮说的话和数据库的返回都打印出来。
-用法：python demo.py --id dev-121                                    原始模型
-      python demo.py --id dev-121 --adapter $SA/runs/fix_kl_lr_s0/adapter    训练后的模型
+用法：python demo.py --id test-2112                                          原始模型（首页的例子）
+      python demo.py --id test-2112 --adapter $SA/runs/fix_kl_lr_s0/adapter    训练后的模型
       python demo.py --db car_1 --q "How many car makers are there?"  自己提问（没有标准答案，不判分）
-多个题目用逗号隔开：--id dev-121,dev-77"""
+多个题目用逗号隔开：--id test-2112,dev-121"""
 
 import argparse
 import json

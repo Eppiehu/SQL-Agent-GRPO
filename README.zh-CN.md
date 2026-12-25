@@ -85,7 +85,9 @@ bash job.sh fix_branch_s0              # GRPO：只看答案，1e-4
 bash final_eval.sh "sft_fix_s0 fix_kl_lr_s0 fix_branch_s0"
 ```
 
-所有实验组的参数都在 [job.sh](job.sh) 里，中断后重跑会从断点继续。想分析自己的训练、又不覆盖仓库里的结果，先执行 `export RES=outputs/results; bash analysis/collect.sh`，再跑上一节的命令。
+所有实验组的参数都在 [job.sh](job.sh) 里，中断后重跑会从断点继续。想分析自己的训练、又不覆盖仓库里的结果，先执行 `export RES=outputs/results; bash analysis/collect.sh`，再跑上一节的命令。`$PY demo.py --id test-2112` 打印上面那个例子里原始模型的完整对话，加上 `--adapter $SA/runs/fix_kl_lr_s0/adapter` 就是训练后的模型。
+
+代码在上传前整理过，整理后又在显卡上跑过一遍：最终方案（种子 1）在验证集上重测，765 段对话和原来一字不差；SFT 的前 40 步和 GRPO 的第一步也和原来的日志对得上。再往后，显卡计算的舍入误差会让两次 GRPO 慢慢走开，代码和种子都一样也是如此。
 
 ## 文件
 
