@@ -115,6 +115,7 @@ NAME = dict(
     mix_fix_gate="有效调用才给分，1e-4，收回到 0.33",
     fix_tok="只看答案，按 token 平均，1e-4",
     fix_long="只看答案，3e-5，300 步",
+    fix_full_std="完整流程才给分，训练时用标准解析器，1e-4",
 )
 ARMS = [a for a in NAME if runs[a, "multi"] or runs[a, "single"]]
 START = "sft_fix"
@@ -306,6 +307,9 @@ PAIRS = {
         ("sft_fix", "fix_gate", MULTI),
         ("sft_fix", "mix_fix_gate", MULTI),
         ("sft_fix", "fix_tok", MULTI),
+        ("sft_fix", "fix_full_std", MULTI),
+        ("fix_full", "fix_full_std", MULTI),
+        ("sft_fix", "fix_full_std", ERR),
         ("single", "multi", BOTH),
         ("single", "branch", BOTH),
         ("single", "fix_lr", BOTH),

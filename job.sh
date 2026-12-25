@@ -51,7 +51,7 @@ case $1 in
       names="$names ${a}_s0 ${a}_s1"
       case $a in fix_branch | fix_full | fix_kl) names="$names mix_${a}_s0_a33 mix_${a}_s1_a33" ;; esac
     done
-    bash final_eval.sh "$names fix_gate_s0 mix_fix_gate_s0_a33 sft_fix3_s0 fix_tok_s1 sft_branch_s0 sft_branch_s1 multi_exec_s0 fix_long_s1"
+    bash final_eval.sh "$names fix_gate_s0 mix_fix_gate_s0_a33 sft_fix3_s0 fix_tok_s1 sft_branch_s0 sft_branch_s1 multi_exec_s0 fix_long_s1 fix_full_std_s0"
     exit ;;
   mix:*)
     IFS=: read -r _ t w <<< "$1"

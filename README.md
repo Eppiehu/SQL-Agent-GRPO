@@ -28,7 +28,7 @@ After SFT, the agent has four habits: it uses the tool, writes valid tool calls,
 
 **A good score can hide a broken agent.** With the answer-only reward at lr 3e-5, seed 1 scored 71.1%, slightly above the KL model with the same seed (70.7%). Yet it never submitted an answer to any of the 2,147 questions. It repeated queries until it ran out, and the grader fell back on its last working one. Training it for 300 steps gave 72.1%, the best score of any model here, and it still never submitted an answer.
 
-**Rules in the reward protect only what they check.** At lr 1e-4, one gated run learned to use up its queries, averaging 2.99 of the 3 allowed. The other drifted to a malformed call format that my lenient parser still accepted. A standard parser could read none of its 2,706 test-set calls.
+**Rules in the reward protect only what they check.** At lr 1e-4, one gated run learned to use up its queries, averaging 2.99 of the 3 allowed. The other drifted to a malformed call format that my lenient parser still accepted. A standard parser could read none of its 2,706 test-set calls. When I retrained that seed with the standard parser in the loop, all four habits held, but accuracy (67.4%) didn't beat its SFT starting point (68.3%). I ran that check only once.
 
 **KL keeps the habits, and smaller steps raise accuracy.** At lr 1e-4, none of the three methods clearly beats SFT. At lr 3e-5, all three do, and they're within noise of each other: adding KL changes accuracy by −0.1 points [−1.3, +1.1].
 
