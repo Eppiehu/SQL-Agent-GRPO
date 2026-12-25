@@ -1,0 +1,51 @@
+## test_quick.py
+判分：通过
+工具调用：通过
+scores_val.json：98 份评测，397 项逐题成绩和汇总数一致
+scores_test.json：112 份评测，446 项逐题成绩和汇总数一致
+ALL OK
+退出码 0
+## test_env.py
+  concert_Name text,
+  Theme text,
+  Stadium_ID text,
+  Year text,
+  foreign key (Stadium_ID) references stadium(Stadium_ID)
+)
+create table singer_in_concert (
+  concert_ID int primary key,
+  Singer_ID text primary key,
+  foreign key (Singer_ID) refer
+Singer_ID | Name | Country | Song_Name | Song_release_year | Age | Is_male
+1 | Joe Sharp | Netherlands | You | 1992 | 52 | F
+2 | Timbaland | United States | Dangerous | 2008 | 32 | T
+3 | Justin Brown | France | Hey Oh | 2013 | 29 | T
+4 | Rose White | France | Sun | 2003 | 41 | F
+5 | John Nizinik | France | Gentleman | 2014 | 43 | T
+6 | Tribal King | France | Love | 2016 | 25 | T
+(6 rows)
+ALL OK
+退出码 0
+## test_rollout.py
+ALL OK
+退出码 0
+## test_pack.py
+概率最大差 4.76837158203125e-07 梯度最大差 1.430511474609375e-06 token 45
+故意不隔离轨迹时的最大差 0.37886810302734375
+整组 0.1137663722038269 拆成 3 条 0.1137663759291172 梯度最大差 5.21540641784668e-08 权重和 1.0000001192092896 1.0000000298023224
+ALL OK
+退出码 0
+## test_sft.py
+标准 SQL 走一遍的正确率 1.0
+拼了 3 题，公共前缀 404 token，提示词长度 [417, 423, 419]
+概率最大差 9.5367431640625e-07 梯度相对差 7.264041812504729e-08
+ALL OK
+退出码 0
+## check_loss.py
+loss mine 0.0327654 verl 0.0327654 diff 7.5e-09 | grad diff 0.0e+00 | 被裁剪 0.48
+工具返回位置的梯度最大值 0.0
+按 token 平均：loss diff 7.5e-09 | grad diff 0.0e+00
+优势 diff 5.960464477539063e-08
+KL 梯度 diff 6.9e-18，梯度本身最大 4.1e-02
+ALL OK
+退出码 0

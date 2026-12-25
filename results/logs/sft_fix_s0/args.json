@@ -1,0 +1,21 @@
+{
+ "tag": "sft_fix_s0",
+ "seed": 0,
+ "fix": 1,
+ "data": "$SA/spider",
+ "model": "$SA/models/Qwen2.5-1.5B-Instruct",
+ "errset": "errset_train.json",
+ "epochs": 2,
+ "bs": 16,
+ "chunk": 4,
+ "lr": 0.0001,
+ "warmup": 20,
+ "rank": 16,
+ "max_prompt": 1200,
+ "ckpt_over": 500,
+ "max_steps": 0,
+ "n": 6618,
+ "n_fix": 869,
+ "skipped": 0,
+ "steps": 808
+}

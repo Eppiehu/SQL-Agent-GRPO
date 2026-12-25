@@ -1,0 +1,8 @@
+# 先按 https://pytorch.org 的说明装好对应显卡的 PyTorch，再执行 pip install -r requirements.txt
+torch==2.14.0
+vllm==0.35.0
+transformers==5.24.1
+peft==0.22.0
+numpy
+matplotlib        # 只用来画图
+# tests/check_loss.py 要和 verl 对比，另外需要 verl；原实验用的是从源码安装的 0.11.0.dev0（https://github.com/verl-project/verl）
